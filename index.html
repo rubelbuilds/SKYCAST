@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKYCAST — Live Weather</title>
+<meta name="description" content="SKYCAST by RubelBuilds — live weather, 7-day forecast, city search, sunrise and sunset. Free, no sign-up.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌤️</text></svg>">
+<link rel="stylesheet" href="style.css?v=1">
+<script>try{var t=localStorage.getItem('skycast-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}</script>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand">🌤️ <span>SKY<b>CAST</b></span></div>
+  <div class="top-actions">
+    <button class="pill" id="unitBtn" title="Switch °C / °F">°C</button>
+    <button class="pill" id="themeBtn" title="Dark / light">☀️</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="search-card">
+    <div class="search-row">
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search city… e.g. Dhaka, Riyadh, London" autocomplete="off" aria-label="Search city">
+        <div class="suggestions" id="suggestions" hidden></div>
+      </div>
+      <button class="btn primary" id="searchBtn">Search</button>
+      <button class="btn" id="locateBtn">📍 My Location</button>
+    </div>
+    <div class="quick" id="quickCities"></div>
+    <p class="status" id="status">Finding your location…</p>
+  </section>
+
+  <section class="hero card" id="hero" hidden>
+    <div class="hero-main">
+      <div>
+        <h1 id="placeName">—</h1>
+        <p class="sub" id="placeSub">—</p>
+        <p class="cond" id="condLabel">—</p>
+        <p class="updated" id="updatedAt"></p>
+      </div>
+      <div class="hero-temp">
+        <div class="big-icon" id="bigIcon">🌤️</div>
+        <div class="big-temp" id="bigTemp">--°</div>
+        <p class="feels" id="feelsLike"></p>
+        <p class="hilo" id="hiLo"></p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>💧 Humidity</span><b id="stHumidity">—</b></div>
+      <div class="stat"><span>🌬️ Wind</span><b id="stWind">—</b></div>
+      <div class="stat"><span>🌧️ Rain chance</span><b id="stRain">—</b></div>
+      <div class="stat"><span>☀️ UV index</span><b id="stUv">—</b></div>
+      <div class="stat"><span>🧭 Pressure</span><b id="stPressure">—</b></div>
+      <div class="stat"><span>🌅 Sunrise</span><b id="stSunrise">—</b></div>
+      <div class="stat"><span>🌇 Sunset</span><b id="stSunset">—</b></div>
+      <div class="stat"><span>🕐 Local time</span><b id="stTime">—</b></div>
+    </div>
+  </section>
+
+  <section class="card" id="hourlyCard" hidden>
+    <h2>🕐 Next 24 hours</h2>
+    <div class="hourly" id="hourly"></div>
+  </section>
+
+  <section class="card" id="dailyCard" hidden>
+    <h2>📅 7-Day Forecast</h2>
+    <div class="daily" id="daily"></div>
+  </section>
+
+  <footer>SKYCAST by <b>RubelBuilds</b> · Weather data: Open-Meteo (free, no API key) · No sign-up, nothing tracked.</footer>
+</main>
+<script src="script.js?v=1"></script>
+</body>
+</html>
