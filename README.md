@@ -21,3 +21,9 @@ A free weather web app by **RubelBuilds**. No API key, no sign-up.
 
 Open `index.html` in a browser, or deploy the folder to GitHub Pages
 (Settings → Pages → Deploy from branch `main` / root).
+
+## 📱 Android APK
+
+An Android (WebView) version lives in [`android/`](android/) — same app, installable on a phone, with location permission for current-location weather.
+
+To build the APK: add `.github/workflows/build-apk.yml` (GitHub Actions, Gradle `assembleDebug` in `android/`), then download the **SKYCAST-debug-APK** artifact from the Actions tab, unzip, and install `app-debug.apk`.
